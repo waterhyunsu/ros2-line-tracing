@@ -1,4 +1,3 @@
-````markdown
 # ROS 2 TurtleBot3 Red Line Tracer
 
 TurtleBot3 Waffle Pi의 카메라를 이용하여 Gazebo 환경에서 빨간색 라인을 검출하고, 검출된 라인의 중심 위치를 기반으로 TurtleBot3가 자동으로 라인을 따라가도록 구현한 ROS 2 프로젝트입니다.
@@ -6,6 +5,10 @@ TurtleBot3 Waffle Pi의 카메라를 이용하여 Gazebo 환경에서 빨간색 
 Windows 환경에서 OpenCV를 이용한 레드라인 검출 프로토타입을 먼저 구현한 후, ROS 2와 Gazebo 환경으로 확장했습니다.
 
 ---
+
+**검증 범위**　Gazebo의 TurtleBot3 Waffle Pi에서 빨간 선을 추종했습니다. 영상은 들어오지만 선을 찾지 못한 프레임에서는 정지 명령을 발행합니다. 카메라 수신 중단과 실차 주행은 별도 검증이 필요합니다.
+
+[주행 노드](ros2_ws/src/line_tracer/line_tracer/line_tracer_node.py) · [검출 화면과 제어 실험](https://velog.io/@waterhyunsu/ROS-2-TurtleBot3-%EB%A0%88%EB%93%9C%EB%9D%BC%EC%9D%B8-%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%84%9C-%EA%B5%AC%ED%98%84)
 
 ## 1. Project Overview
 
@@ -46,7 +49,7 @@ Twist
 /cmd_vel
        ↓
 TurtleBot3
-````
+```
 
 ---
 
@@ -364,6 +367,8 @@ ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
 
 ### 4. Red Line Track Spawn
 
+빨간 선이 있는 외부 트랙 모델을 먼저 준비합니다. 아래 명령은 저장소에 포함되지 않은 `~/.gazebo/models/track1/model.sdf`를 사용합니다.
+
 새 터미널에서:
 
 ```bash
@@ -380,7 +385,9 @@ ros2 run gazebo_ros spawn_entity.py \
 ### 5. ROS 2 Workspace Build
 
 ```bash
-cd /mnt/c/01_YoonHyunsu/14_ROS2/ros2-line-tracing/ros2_ws
+# 저장소 루트에서 실행
+source /opt/ros/humble/setup.bash
+cd ros2_ws
 
 colcon build --symlink-install
 
@@ -495,5 +502,3 @@ Gazebo 시뮬레이션에서 TurtleBot3 Waffle Pi가 카메라로 레드라인�
 * 장애물 회피
 * 실제 TurtleBot3 Waffle Pi 적용
 * 주행 파라미터 최적화
-
-````
